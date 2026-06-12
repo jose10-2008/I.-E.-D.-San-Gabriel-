@@ -1,0 +1,525 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I. E. D. San Gabriel | Contacto</title>
+  <meta name="description" content="Solicita información sobre nuestra institución." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #0a1628;
+      --primary-light: #132244;
+      --secondary: #c9a84c;
+      --secondary-light: #dfc267;
+      --accent: #e8d5a3;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --bg: #ffffff;
+      --bg-alt: #f8f9fc;
+      --bg-card: #ffffff;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(10, 22, 40, 0.08);
+      --shadow-lg: 0 12px 48px rgba(10, 22, 40, 0.12);
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-body: 'Inter', sans-serif;
+      --font-heading: 'Playfair Display', serif;
+      --gold-gradient: linear-gradient(135deg, #c9a84c, #dfc267);
+      --shadow-hover: 0 12px 40px rgba(10, 22, 40, 0.15);
+      --radius-xl: 20px;
+      --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(10,22,40,0.06);
+      transition: var(--transition);
+    }
+    .header.scrolled { box-shadow: var(--shadow); }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem;
+      color: var(--primary);
+    }
+    .nav { display: flex; align-items: center; gap: 32px; }
+    .nav a {
+      font-size: 0.9rem; font-weight: 500; color: var(--text);
+      position: relative; padding: 4px 0; transition: var(--transition);
+    }
+    .nav a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 2px; background: var(--secondary);
+      transition: var(--transition);
+    }
+    .nav a:hover { color: var(--primary); }
+    .nav a:hover::after { width: 100%; }
+    .nav a.active { color: var(--primary); }
+    .nav a.active::after { width: 100%; }
+    .nav-cta {
+      background: var(--primary); color: #fff !important; padding: 10px 22px !important;
+      border-radius: 50px; font-weight: 600; font-size: 0.85rem !important;
+      transition: var(--transition);
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--primary-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(10,22,40,0.25); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 26px; height: 2.5px; background: var(--primary); border-radius: 4px; transition: var(--transition); }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    .page-header {
+      padding-top: 136px; padding-bottom: 48px; background: var(--bg-alt);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .page-header::before {
+      content: ""; position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--gold-gradient);
+    }
+    .section-label {
+      display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--secondary); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-heading); font-size: 2.75rem; font-weight: 700;
+      color: var(--primary); margin-bottom: 16px; line-height: 1.25;
+      position: relative; display: inline-block;
+    }
+    .section-title::after {
+      content: ""; display: block;
+      width: 60px; height: 3px;
+      background: var(--gold-gradient);
+      margin-top: 10px; border-radius: 4px;
+    }
+    .text-center .section-title::after {
+      margin-left: auto; margin-right: auto;
+    }
+    .section-desc {
+      color: var(--text-light); font-size: 1.05rem; max-width: 600px;
+      line-height: 1.8; margin: 0 auto;
+    }
+    #contacto { background: linear-gradient(135deg, #f8f9fc 0%, #eef1f7 100%); position: relative; }
+    #contacto::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; padding: 60px 0 100px;
+      align-items: start;
+    }
+    .contact-info {
+      background: var(--primary); border-radius: var(--radius); padding: 40px 36px;
+      color: rgba(255,255,255,0.85); position: relative; overflow: hidden;
+    }
+    .contact-info::before {
+      content: ''; position: absolute; top: -50%; right: -50%;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(201,168,76,0.06);
+    }
+    .contact-info h3 {
+      font-family: var(--font-heading); font-size: 1.6rem; color: #fff; margin-bottom: 8px;
+    }
+    .contact-info > p { font-size: 0.9rem; margin-bottom: 32px; opacity: 0.7; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px;
+    }
+    .contact-item i {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(201,168,76,0.12); color: var(--secondary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+    .contact-item strong { display: block; color: #fff; font-size: 0.9rem; }
+    .contact-item span { font-size: 0.85rem; opacity: 0.7; }
+    .contact-social {
+      display: flex; gap: 10px; margin-top: 32px;
+    }
+    .contact-social a {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition); font-size: 0.9rem;
+    }
+    .contact-social a:hover { background: var(--secondary); color: var(--primary); }
+    .form-wrapper {
+      background: var(--bg-card); padding: 40px 36px;
+      border-radius: var(--radius); box-shadow: var(--shadow-lg);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.82rem; font-weight: 600; color: var(--text);
+      margin-bottom: 5px; letter-spacing: 0.3px;
+    }
+    .form-group label .required { color: #dc2626; margin-left: 2px; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0;
+      border-radius: var(--radius-sm); font-family: var(--font-body);
+      font-size: 0.92rem; transition: var(--transition); background: #f8fafc;
+    }
+    .form-group input:hover,
+    .form-group textarea:hover,
+    .form-group select:hover { border-color: #cbd5e1; }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none; border-color: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.1); background: #fff;
+    }
+    .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--secondary); box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.15);
+      outline: none;
+    }
+    .form-group input.error,
+    .form-group textarea.error { border-color: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,0.08); }
+    .form-group .error-msg { display: none; font-size: 0.78rem; color: #dc2626; margin-top: 4px; }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .btn-submit {
+      width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; border: none; border-radius: var(--radius-sm); font-size: 0.95rem;
+      font-weight: 600; cursor: pointer; transition: var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,22,40,0.25); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-submit .spinner { display: none; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-submit.loading .spinner { display: inline-block; }
+    .btn-submit.loading i { display: none; }
+    .btn-submit.success { background: #16a34a; }
+    .form-success {
+      display: none; text-align: center; padding: 32px;
+    }
+    .form-success.show { display: block; }
+    .form-success i { font-size: 3rem; color: #16a34a; margin-bottom: 16px; }
+    .form-success h4 { font-family: var(--font-heading); font-size: 1.4rem; color: var(--primary); margin-bottom: 8px; }
+    .form-success p { color: var(--text-light); font-size: 0.9rem; }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .footer {
+      background: var(--primary); color: rgba(255,255,255,0.8); padding: 80px 0 0;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer h4 { color: #fff; font-size: 1.05rem; font-weight: 600; margin-bottom: 18px; }
+    .footer h4 {
+      position: relative; padding-bottom: 10px;
+    }
+    .footer h4::after {
+      content: ""; position: absolute;
+      bottom: 0; left: 0; width: 28px; height: 2px;
+      background: var(--secondary); border-radius: 2px;
+    }
+    .footer p, .footer a { font-size: 0.9rem; line-height: 2; }
+    .footer a:hover { color: var(--secondary); }
+    .footer-social { display: flex; gap: 14px; margin-top: 18px; }
+    .footer-social a {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition); font-size: 1rem;
+    }
+    .footer-social a:hover { background: var(--secondary); color: var(--primary); border-color: var(--secondary); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 0; text-align: center; font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+    }
+    @media (max-width: 900px) {
+      .hamburger { display: flex; }
+      .nav {
+        position: fixed; top: 72px; left: 0; right: 0;
+        background: rgba(255,255,255,0.98); backdrop-filter: blur(18px);
+        flex-direction: column; padding: 32px 24px; gap: 20px;
+        transform: translateY(-110%); opacity: 0;
+        transition: var(--transition); border-bottom: 1px solid rgba(10,22,40,0.06);
+        box-shadow: var(--shadow-lg);
+      }
+      .nav.open { transform: translateY(0); opacity: 1; }
+      .nav a { font-size: 1.05rem; }
+      .nav-cta { width: 100%; text-align: center; }
+      .section-title { font-size: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .section-title { font-size: 1.7rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer { padding: 48px 0 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="Captura de pantalla 2026-06-11 174130.png" alt="I. E. D. San Gabriel" style="height:42px;width:auto;border-radius:8px;" />
+        I. E. D. San Gabriel
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menú de navegación">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="index.html">Inicio</a>
+        <a href="directivos.html">Directivos</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="vision-mision.html">Visión-Misión</a>
+        <a href="noticias.html">Noticias</a>
+        <a href="galeria.html">Galería</a>
+        <a href="contacto.html" class="nav-cta active">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="page-header" style="padding-bottom:0;background:transparent;">
+        <span class="section-label">Contacto</span>
+        <h1 class="section-title">Solicita información</h1>
+        <p class="section-desc">Déjanos tus datos y te contactaremos a la brevedad.</p>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-info reveal reveal-delay-1">
+          <h3>Hablemos</h3>
+          <p>Estamos aquí para resolver tus dudas y acompañarte en el proceso de admisión.</p>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div><strong>Sede 1</strong><span>Cra. 19 #35-58, Barranquilla</span></div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div><strong>Sede 2</strong><span>Cra. 19D #38-25, Barranquilla</span></div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div><strong>Teléfono</strong><span>321 843 4333</span></div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div><strong>Email</strong><span>iedsangabriel2018@gmail.com</span></div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-microphone"></i>
+            <div><strong>Emisora</strong><span>Nuestra Emisora</span></div>
+          </div>
+          <div class="contact-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="form-wrapper reveal reveal-delay-2">
+          <form id="contactForm" action="https://formsubmit.co/iedsangabriel2018@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nueva solicitud - Web I.E.D. San Gabriel" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_cc" value="joserodriguezescobar135@gmail.com" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre completo <span class="required">*</span></label>
+                <input type="text" name="Nombre" id="nombre" placeholder="Tu nombre" required />
+                <div class="error-msg">Campo obligatorio</div>
+              </div>
+              <div class="form-group">
+                <label for="email">Correo electrónico <span class="required">*</span></label>
+                <input type="email" name="Email" id="email" placeholder="correo@ejemplo.com" required />
+                <div class="error-msg">Correo inválido</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" name="Teléfono" id="telefono" placeholder="321 843 4333" />
+              </div>
+              <div class="form-group">
+                <label for="interes">Grado de interés <span class="required">*</span></label>
+                <select name="Grado de interés" id="interes" required>
+                  <option value="">Selecciona</option>
+                  <option>Preescolar</option>
+                  <option>Primaria</option>
+                  <option>Secundaria</option>
+
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje</label>
+              <textarea name="Mensaje" id="mensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-paper-plane"></i> Enviar solicitud
+              <span class="spinner"></span>
+            </button>
+            <div class="form-success">
+              <i class="fas fa-check-circle"></i>
+              <h4>¡Mensaje enviado!</h4>
+              <p>Gracias por contactarnos. Te responderemos a la brevedad.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 style="font-family: var(--font-heading); font-size: 1.3rem; display:flex; align-items:center; gap:10px;">
+            <img src="Captura de pantalla 2026-06-11 174130.png" alt="I. E. D. San Gabriel" style="height:34px;width:auto;border-radius:6px;" />
+            I. E. D. San Gabriel
+          </h4>
+          <p>Institución Educativa Distrital San Gabriel, entidad oficial que forma bachilleres técnicos con énfasis en informática.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Enlaces rápidos</h4>
+          <a href="index.html">Inicio</a><br />
+          <a href="directivos.html">Directivos</a><br />
+          <a href="nosotros.html">Nosotros</a><br />
+          <a href="vision-mision.html">Visión-Misión</a><br />
+          <a href="noticias.html">Noticias</a><br />
+          <a href="galeria.html">Galería</a><br />
+          <a href="contacto.html">Contacto</a>
+        </div>
+        <div>
+          <h4>Programas</h4>
+          <a href="#">Preescolar</a><br />
+          <a href="#">Primaria</a><br />
+          <a href="#">Secundaria</a><br />
+          
+          <a href="#">Idiomas</a><br />
+          <a href="#">Deportes</a>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <p><i class="fas fa-map-marker-alt" style="color:var(--secondary);width:20px;"></i> Sede 1: Cra. 19 #35-58, Barranquilla</p>
+          <p><i class="fas fa-map-marker-alt" style="color:var(--secondary);width:20px;margin-left:28px;"></i> Sede 2: Cra. 19D #38-25, Barranquilla</p>
+          <p><i class="fas fa-phone" style="color:var(--secondary);width:20px;"></i> 321 843 4333</p>
+                    <p><i class="fas fa-envelope" style="color:var(--secondary);width:20px;"></i> iedsangabriel2018@gmail.com</p>
+          <p><i class="fas fa-microphone" style="color:var(--secondary);width:20px;"></i> Nuestra Emisora</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 I. E. D. San Gabriel. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('open');
+    });
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        nav.classList.remove('open');
+      });
+    });
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.btn-submit');
+      let valid = true;
+      this.querySelectorAll('[required]').forEach(el => {
+        const error = el.closest('.form-group').querySelector('.error-msg');
+        if (!el.value.trim()) {
+          el.classList.add('error'); valid = false;
+          if (error) error.style.display = 'block';
+        } else {
+          el.classList.remove('error');
+          if (error) error.style.display = 'none';
+        }
+        if (el.type === 'email' && el.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) {
+          el.classList.add('error'); valid = false;
+          if (error) { error.textContent = 'Correo inválido'; error.style.display = 'block'; }
+        }
+      });
+      if (!valid) return;
+      btn.classList.add('loading'); btn.disabled = true;
+      const formData = new FormData(this);
+      fetch(this.action, { method: this.method, body: formData })
+        .then(res => {
+          btn.classList.remove('loading'); btn.classList.add('success');
+          btn.innerHTML = '<i class="fas fa-check"></i> Mensaje enviado';
+          this.querySelector('.form-success').classList.add('show');
+          this.querySelector('.form-success').style.display = 'block';
+          setTimeout(() => {
+            btn.classList.remove('success');
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar solicitud<span class="spinner"></span>';
+            btn.disabled = false;
+            this.querySelector('.form-success').classList.remove('show');
+            this.querySelector('.form-success').style.display = 'none';
+            this.reset();
+            this.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+            this.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+          }, 3000);
+        })
+        .catch(() => {
+          btn.classList.remove('loading');
+          btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error al enviar';
+          btn.style.background = '#dc2626';
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar solicitud<span class="spinner"></span>';
+            btn.style.background = '';
+            btn.disabled = false;
+          }, 3000);
+        });
+    });
+  </script>
+</body>
+</html>
+
